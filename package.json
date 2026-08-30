@@ -10,6 +10,8 @@
     "build": "vinext build",
     "start": "vinext start",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
+    "test": "vitest run --config vitest.config.ts",
+    "test:regression": "vitest run --config vitest.config.ts lib/forecast/destinations.test.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
@@ -37,6 +39,7 @@
     "typescript": "5.9.3",
     "vinext": "1.0.0-beta.3",
     "vite": "8.0.13",
+    "vitest": "^4.1.11",
     "wrangler": "4.92.0"
   },
   "type": "module"

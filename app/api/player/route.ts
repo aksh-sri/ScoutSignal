@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createBaselineForecast, playerAge } from '../../../lib/forecast/baseline';
+import { getDestinationOutlook } from '../../../lib/forecast/destinations';
 import { searchFootballPlayer } from '../../../lib/providers/thesportsdb';
 
 export async function GET(request: NextRequest) {
@@ -10,14 +11,15 @@ export async function GET(request: NextRequest) {
     const identity = await searchFootballPlayer(query);
     if (!identity)
       return NextResponse.json({ error: 'No football player found.' }, { status: 404 });
-    const forecast = createBaselineForecast(identity),
-      age = playerAge(identity.birthDate),
-      initials = identity.name
-        .split(' ')
-        .map((word) => word[0])
-        .join('')
-        .slice(0, 2)
-        .toUpperCase();
+    const forecast = createBaselineForecast(identity);
+    const transferOutlook = getDestinationOutlook(identity.name, identity.club);
+    const age = playerAge(identity.birthDate);
+    const initials = identity.name
+      .split(' ')
+      .map((word) => word[0])
+      .join('')
+      .slice(0, 2)
+      .toUpperCase();
     const player = {
       isLive: true,
       name: identity.name,
@@ -35,6 +37,7 @@ export async function GET(request: NextRequest) {
       generatedAt: forecast.generatedAt,
       limitations: forecast.limitations,
       transferFramework: forecast.transferFramework,
+      transferOutlook,
       stats: [
         ['Age', String(age)],
         ['Position', identity.position.slice(0, 12)],

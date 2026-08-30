@@ -409,7 +409,38 @@ export default function HomePage() {
                 <div className="panelHeader">
                   <h2>Next-club outlook</h2>
                 </div>
-                {p.isLive ? (
+                {p.isLive && p.transferOutlook?.candidates.length ? (
+                  <div className="destinationResults">
+                    <p>Evidence score, not probability · reviewed {p.transferOutlook.reviewedAt}</p>
+                    {p.transferOutlook.candidates.map(
+                      (
+                        candidate: {
+                          club: string;
+                          status: string;
+                          reason: string;
+                          evidenceScore: number;
+                          confidence: string;
+                        },
+                        index: number,
+                      ) => (
+                        <article key={candidate.club} className="destinationResult">
+                          <div>
+                            <span>{index + 1}</span>
+                            <b>{candidate.club}</b>
+                            <strong>{candidate.evidenceScore}/100</strong>
+                          </div>
+                          <small>
+                            {candidate.status === 'current-club'
+                              ? 'Stay outcome'
+                              : 'Reported candidate'}{' '}
+                            · {candidate.confidence} confidence
+                          </small>
+                          <p>{candidate.reason}</p>
+                        </article>
+                      ),
+                    )}
+                  </div>
+                ) : p.isLive ? (
                   <div className="emptyState">
                     <Database size={24} />
                     <b>Candidate data required</b>
