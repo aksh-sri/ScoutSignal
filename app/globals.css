@@ -277,6 +277,122 @@ input {
   margin: auto;
   padding: 16px 0 40px;
 }
+.startScreen {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 64px 0;
+}
+.startIntro {
+  max-width: 640px;
+}
+.startIntro > span,
+.demoChoices > span {
+  color: #8095a6;
+  font-size: 10px;
+}
+.startIntro h1 {
+  margin: 12px 0;
+  color: #10263a;
+  font-size: clamp(38px, 6vw, 62px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+.startIntro p {
+  max-width: 600px;
+  margin: 0;
+  color: #52687a;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.startIntro button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 11px 15px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+.startGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 48px;
+}
+.startGrid > article {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+.reviewedCases > button {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: var(--navy);
+  text-align: left;
+}
+.reviewedCases > button > svg:first-child {
+  color: #5f7f15;
+}
+.reviewedCases span,
+.modelRules span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.reviewedCases b,
+.modelRules b {
+  font-size: 11px;
+}
+.reviewedCases small,
+.modelRules small {
+  color: #75899a;
+  font-size: 9px;
+}
+.modelRules > div:not(.panelHeader) {
+  display: grid;
+  grid-template-columns: 8px 1fr;
+  align-items: start;
+  gap: 9px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+.modelRules > div:not(.panelHeader):first-of-type {
+  margin-top: 16px;
+}
+.modelRules i {
+  width: 6px;
+  height: 6px;
+  margin-top: 3px;
+  border-radius: 50%;
+  background: #8eb424;
+}
+.demoChoices {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.demoChoices button {
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: transparent;
+  color: #53697b;
+  font-size: 10px;
+}
 .breadcrumb {
   display: flex;
   align-items: center;
@@ -812,6 +928,20 @@ input {
   }
   .content {
     width: calc(100% - 20px);
+  }
+  .startScreen {
+    padding: 36px 0;
+  }
+  .startGrid {
+    grid-template-columns: 1fr;
+    margin-top: 34px;
+  }
+  .demoChoices {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .demoChoices > span {
+    width: 100%;
   }
   .watchButton {
     font-size: 0;
