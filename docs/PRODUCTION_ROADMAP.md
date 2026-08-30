@@ -5,6 +5,9 @@
 - Typed domain model and isolated data-provider adapter
 - Validated, timeout-protected player search
 - Versioned baseline forecast with uncertainty ranges
+- Transparent age/position priors instead of player-ID randomness
+- Evidence-weighted transfer framework informed by completed 2026 cases
+- Candidate scoring reports evidence coverage and missing drivers; it does not present an unsupported probability
 - Clear separation of verified identity data and model output
 - Unsupported performance and transfer claims suppressed
 
@@ -26,6 +29,7 @@
 ## Milestone 4 — destination model
 
 - Build club squad-needs, budget, style, geography, and recruitment-history features
+- Maintain a time-stamped completed-transfer case table with source URLs and coded reasons
 - Train a ranked-destination model with a no-transfer outcome
 - Backtest top-k accuracy by transfer window
 

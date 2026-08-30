@@ -34,6 +34,7 @@ export async function GET(request: NextRequest) {
       modelVersion: forecast.modelVersion,
       generatedAt: forecast.generatedAt,
       limitations: forecast.limitations,
+      transferFramework: forecast.transferFramework,
       stats: [
         ['Age', String(age)],
         ['Position', identity.position.slice(0, 12)],

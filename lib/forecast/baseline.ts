@@ -1,9 +1,7 @@
 import type { PlayerForecast, PlayerIdentity } from '../domain';
+import { COMPLETED_2026_CASES, TRANSFER_DRIVERS, TRANSFER_MODEL_VERSION } from './transfer';
 
-export const MODEL_VERSION = 'baseline-0.1.0';
-function hash(text: string) {
-  return [...text].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
-}
+export const MODEL_VERSION = 'baseline-0.2.0';
 export function playerAge(birthDate: string | null) {
   if (!birthDate) return 25;
   const now = new Date(),
@@ -20,13 +18,23 @@ export function playerAge(birthDate: string | null) {
 }
 
 export function createBaselineForecast(player: PlayerIdentity): PlayerForecast {
-  const age = playerAge(player.birthDate),
-    seed = hash(player.id);
-  const current = Math.max(
-    5,
-    Math.min(160, Math.round((90 - Math.abs(age - 25) * 7) * (0.7 + (seed % 38) / 100))),
-  );
-  const growth = Math.max(0.74, 1.13 - Math.max(0, age - 24) * 0.05);
+  const age = playerAge(player.birthDate);
+  const position = player.position.toLowerCase();
+  const positionPrior = position.includes('forward')
+    ? 58
+    : position.includes('wing')
+      ? 55
+      : position.includes('midfield')
+        ? 48
+        : position.includes('defen') || position.includes('back')
+          ? 38
+          : position.includes('goal')
+            ? 28
+            : 42;
+  const peakAge = position.includes('goal') ? 29 : position.includes('defen') ? 27 : 25;
+  const ageFactor = Math.max(0.42, 1 - Math.abs(age - peakAge) * (age < peakAge ? 0.055 : 0.075));
+  const current = Math.max(3, Math.min(120, Math.round(positionPrior * ageFactor)));
+  const growth = age < peakAge ? 1.08 : Math.max(0.78, 1 - (age - peakAge) * 0.045);
   const year = new Date().getUTCFullYear();
   const points = [1, 2, 3].map((offset) => {
     const estimate = Math.max(3, Math.round(current * Math.pow(growth, offset)));
@@ -49,8 +57,15 @@ export function createBaselineForecast(player: PlayerIdentity): PlayerForecast {
     points,
     limitations: [
       'No licensed performance feed is connected',
-      'No contract, injury, salary, or transfer-history inputs',
-      'Not calibrated against completed transfer fees',
+      'No contract, salary, injury, or club-budget feed is connected',
+      'Transfer framework has case evidence but no candidate-club inputs',
+      'Valuation prior is not calibrated against completed transfer fees',
     ],
+    transferFramework: {
+      version: TRANSFER_MODEL_VERSION,
+      status: 'awaiting-candidate-data',
+      drivers: TRANSFER_DRIVERS.map(({ label, weight }) => ({ label, weight })),
+      calibrationCaseCount: COMPLETED_2026_CASES.length,
+    },
   };
 }

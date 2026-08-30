@@ -1,0 +1,90 @@
+export const TRANSFER_MODEL_VERSION = 'transfer-evidence-0.2.0';
+
+export const TRANSFER_DRIVERS = [
+  { key: 'squadNeed', label: 'Squad need', weight: 22 },
+  { key: 'tacticalFit', label: 'Manager and tactical fit', weight: 21 },
+  { key: 'performance', label: 'Performance and trajectory', weight: 18 },
+  { key: 'financialFit', label: 'Financial feasibility', weight: 15 },
+  { key: 'contractLeverage', label: 'Contract leverage', weight: 10 },
+  { key: 'managerChange', label: 'Manager or project change', weight: 8 },
+  { key: 'relationships', label: 'Player and recruitment links', weight: 6 },
+] as const;
+
+export type TransferDriverKey = (typeof TRANSFER_DRIVERS)[number]['key'];
+export type TransferEvidence = Partial<Record<TransferDriverKey, number | null>>;
+
+export type TransferCandidateScore = {
+  evidenceScore: number;
+  coverage: number;
+  confidence: 'insufficient' | 'low' | 'medium';
+  strongestDrivers: string[];
+  missingDrivers: string[];
+};
+
+export function scoreTransferCandidate(evidence: TransferEvidence): TransferCandidateScore {
+  let weightedScore = 0;
+  let observedWeight = 0;
+
+  const observed = TRANSFER_DRIVERS.flatMap((driver) => {
+    const raw = evidence[driver.key];
+    if (typeof raw !== 'number') return [];
+    const value = Math.max(0, Math.min(1, raw));
+    observedWeight += driver.weight;
+    weightedScore += value * driver.weight;
+    return [{ label: driver.label, contribution: value * driver.weight }];
+  });
+
+  const coverage = observedWeight;
+  const evidenceScore = observedWeight ? Math.round((weightedScore / observedWeight) * 100) : 0;
+
+  return {
+    evidenceScore,
+    coverage,
+    confidence: coverage >= 80 ? 'medium' : coverage >= 55 ? 'low' : 'insufficient',
+    strongestDrivers: observed
+      .sort((a, b) => b.contribution - a.contribution)
+      .slice(0, 3)
+      .map((driver) => driver.label),
+    missingDrivers: TRANSFER_DRIVERS.filter(
+      (driver) => typeof evidence[driver.key] !== 'number',
+    ).map((driver) => driver.label),
+  };
+}
+
+export const COMPLETED_2026_CASES = [
+  {
+    player: 'Morgan Rogers',
+    from: 'Aston Villa',
+    to: 'Chelsea',
+    observedDrivers: ['Manager and tactical fit', 'Performance and trajectory', 'Player links'],
+    rationale:
+      "Chelsea's new project required a line-breaking inside forward; Rogers had proven Premier League output and an established relationship with Cole Palmer.",
+    sources: [
+      'https://www.chelseafc.com/en/news/article/morgan-rogers-signs-for-chelsea',
+      'https://www.premierleague.com/en/news/4680249/why-have-chelsea-signed-rogers-and-what-does-he-bring',
+    ],
+  },
+  {
+    player: 'Bruno Guimaraes',
+    from: 'Newcastle United',
+    to: 'Arsenal',
+    observedDrivers: ['Squad quality upgrade', 'Tactical versatility', 'Set-piece value'],
+    rationale:
+      'Arsenal added an experienced No. 6/No. 8 whose defensive work, progression and goal contribution broadened their title-winning midfield options.',
+    sources: [
+      'https://www.premierleague.com/en/news/4682480/five-reasons-why-arsenal-have-signed-bruno-guimaraes',
+    ],
+  },
+  {
+    player: 'Sandro Tonali',
+    from: 'Newcastle United',
+    to: 'Tottenham Hotspur',
+    observedDrivers: ['Manager change', 'Midfield rebuild', 'Tactical fit'],
+    rationale:
+      "Tottenham's new manager rebuilt central midfield around players suited to a more daring, possession-led approach.",
+    sources: [
+      'https://www.tottenhamhotspur.com/news/1076467/welcome-sandro-tonali-makes-the-move-to-n17',
+      'https://www.premierleague.com/en/news/4677935/how-tonali-and-fernandes-signings-will-transform-spurs-midfield',
+    ],
+  },
+] as const;

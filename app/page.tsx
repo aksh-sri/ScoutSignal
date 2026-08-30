@@ -412,11 +412,22 @@ export default function HomePage() {
                 {p.isLive ? (
                   <div className="emptyState">
                     <Database size={24} />
-                    <b>Not scored</b>
+                    <b>Candidate data required</b>
                     <p>
-                      Connect contracts, squad needs, and completed transfers to enable club
-                      ranking.
+                      ScoutSignal now evaluates real transfer drivers, but it will not publish a
+                      destination score until candidate-club evidence is available.
                     </p>
+                    <div className="transferFactors">
+                      {p.transferFramework?.drivers
+                        .slice(0, 4)
+                        .map(({ label, weight }: { label: string; weight: number }) => (
+                          <div key={label}>
+                            <span>{label}</span>
+                            <strong>{weight}%</strong>
+                          </div>
+                        ))}
+                    </div>
+                    <small>{p.transferFramework?.version} · calibrated with 2026 cases</small>
                   </div>
                 ) : (
                   p.teams.map(([team, probability]: [string, number], index: number) => (

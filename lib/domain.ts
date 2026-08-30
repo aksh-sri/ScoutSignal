@@ -25,6 +25,12 @@ export type PlayerForecast = {
   history: number[];
   points: ForecastPoint[];
   limitations: string[];
+  transferFramework: {
+    version: string;
+    status: 'awaiting-candidate-data';
+    drivers: Array<{ label: string; weight: number }>;
+    calibrationCaseCount: number;
+  };
 };
 
 export type PlayerSearchResponse = {
