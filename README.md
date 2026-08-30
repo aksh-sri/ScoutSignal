@@ -1,18 +1,27 @@
 # ScoutSignal
 
-ScoutSignal is an experimental football intelligence dashboard for exploring player profiles, modelled market-value trajectories, and potential transfer destinations.
+ScoutSignal explores football player value and possible transfers.
 
-## Features
+## What works today
 
-- Live football-player search backed by TheSportsDB
-- Player identity, club, nationality, age, and position data
-- Base, breakout, and injury valuation scenarios
-- Experimental next-club and form visualizations
-- Responsive dark sports-analytics interface
+- Search for a player.
+- View a basic three-year value estimate.
+- See which information is missing.
+- Review the factors ScoutSignal will use for transfer predictions.
 
-The live player identity data comes from TheSportsDB. `baseline-0.2.0` replaces the old hash-based estimate with transparent age and position priors. The separate `transfer-evidence-0.2.0` framework ranks squad need, tactical fit, performance trajectory, financial feasibility, contract leverage, project change, and recruitment relationships. It is still low-confidence until licensed performance, contract, injury, salary, club-budget, and candidate-club feeds are connected.
+## How predictions work
 
-See [Production roadmap](docs/PRODUCTION_ROADMAP.md) for the path to a trained, monitored forecasting system.
+The current value estimate uses the player's age and position. It is a starting point, not a professional valuation.
+
+Transfer analysis looks at squad needs, tactical fit, performance, affordability, contracts, club strategy, recruitment links, leadership, and replacement activity.
+
+Completed transfers help us improve these factors. Every example includes official club or Premier League sources. Rumors are not treated as completed transfers.
+
+ScoutSignal does not show a destination probability when important evidence is missing.
+
+## Data limits
+
+Player names, clubs, ages, positions, and photos come from TheSportsDB. We still need reliable feeds for match performance, contracts, injuries, salaries, club budgets, and completed transfer fees.
 
 ## Run locally
 
@@ -22,3 +31,5 @@ npm run dev
 ```
 
 Then open `http://localhost:3000`.
+
+Before committing, run `npm run format`, `npm run lint`, and `npm run build`.

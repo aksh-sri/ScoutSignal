@@ -1,13 +1,15 @@
-export const TRANSFER_MODEL_VERSION = 'transfer-evidence-0.2.0';
+export const TRANSFER_MODEL_VERSION = 'transfer-evidence-0.3.0';
 
 export const TRANSFER_DRIVERS = [
-  { key: 'squadNeed', label: 'Squad need', weight: 22 },
-  { key: 'tacticalFit', label: 'Manager and tactical fit', weight: 21 },
-  { key: 'performance', label: 'Performance and trajectory', weight: 18 },
-  { key: 'financialFit', label: 'Financial feasibility', weight: 15 },
-  { key: 'contractLeverage', label: 'Contract leverage', weight: 10 },
-  { key: 'managerChange', label: 'Manager or project change', weight: 8 },
-  { key: 'relationships', label: 'Player and recruitment links', weight: 6 },
+  { key: 'squadNeed', label: 'Squad and position need', weight: 20 },
+  { key: 'tacticalFit', label: 'Manager and tactical fit', weight: 18 },
+  { key: 'performance', label: 'Performance and trajectory', weight: 17 },
+  { key: 'financialFit', label: 'Financial feasibility', weight: 14 },
+  { key: 'contractLeverage', label: 'Contract leverage', weight: 9 },
+  { key: 'projectChange', label: 'Club strategy or manager change', weight: 8 },
+  { key: 'relationships', label: 'Recruitment and player links', weight: 5 },
+  { key: 'leadershipNeed', label: 'Experience and leadership need', weight: 5 },
+  { key: 'replacementSignal', label: 'Seller replacement activity', weight: 4 },
 ] as const;
 
 export type TransferDriverKey = (typeof TRANSFER_DRIVERS)[number]['key'];
@@ -85,6 +87,23 @@ export const COMPLETED_2026_CASES = [
     sources: [
       'https://www.tottenhamhotspur.com/news/1076467/welcome-sandro-tonali-makes-the-move-to-n17',
       'https://www.premierleague.com/en/news/4677935/how-tonali-and-fernandes-signings-will-transform-spurs-midfield',
+    ],
+  },
+  {
+    player: 'Emiliano Martinez',
+    from: 'Aston Villa',
+    to: 'Chelsea',
+    observedDrivers: [
+      'Goalkeeper need',
+      'Experience and leadership',
+      'Win-now strategy',
+      'Seller replacement activity',
+    ],
+    rationale:
+      'Chelsea added an experienced, decorated goalkeeper during a shift toward greater leadership, while Aston Villa signed Zion Suzuki as his replacement during a wider squad reset.',
+    sources: [
+      'https://www.chelseafc.com/en/news/article/emiliano-martinez-signs-for-chelsea',
+      'https://www.premierleague.com/en/news/4681361/every-premier-league-clubs-biggest-deals-in-summer-transfer-window',
     ],
   },
 ] as const;

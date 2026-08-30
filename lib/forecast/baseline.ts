@@ -2,36 +2,38 @@ import type { PlayerForecast, PlayerIdentity } from '../domain';
 import { COMPLETED_2026_CASES, TRANSFER_DRIVERS, TRANSFER_MODEL_VERSION } from './transfer';
 
 export const MODEL_VERSION = 'baseline-0.2.0';
+
+const POSITION_PROFILES = [
+  { matches: ['goal'], value: 28, peakAge: 29 },
+  { matches: ['defen', 'back'], value: 38, peakAge: 27 },
+  { matches: ['midfield'], value: 48, peakAge: 25 },
+  { matches: ['wing'], value: 55, peakAge: 25 },
+  { matches: ['forward', 'striker'], value: 58, peakAge: 25 },
+];
+
+function positionProfile(position: string) {
+  const normalized = position.toLowerCase();
+  return (
+    POSITION_PROFILES.find((profile) =>
+      profile.matches.some((term) => normalized.includes(term)),
+    ) ?? { value: 42, peakAge: 25 }
+  );
+}
+
 export function playerAge(birthDate: string | null) {
   if (!birthDate) return 25;
-  const now = new Date(),
-    born = new Date(`${birthDate}T00:00:00Z`);
-  return Math.max(
-    16,
-    now.getUTCFullYear() -
-      born.getUTCFullYear() -
-      (now.getUTCMonth() < born.getUTCMonth() ||
-      (now.getUTCMonth() === born.getUTCMonth() && now.getUTCDate() < born.getUTCDate())
-        ? 1
-        : 0),
-  );
+  const now = new Date();
+  const born = new Date(`${birthDate}T00:00:00Z`);
+  const birthdayPassed =
+    now.getUTCMonth() > born.getUTCMonth() ||
+    (now.getUTCMonth() === born.getUTCMonth() && now.getUTCDate() >= born.getUTCDate());
+  const age = now.getUTCFullYear() - born.getUTCFullYear() - (birthdayPassed ? 0 : 1);
+  return Math.max(16, age);
 }
 
 export function createBaselineForecast(player: PlayerIdentity): PlayerForecast {
   const age = playerAge(player.birthDate);
-  const position = player.position.toLowerCase();
-  const positionPrior = position.includes('forward')
-    ? 58
-    : position.includes('wing')
-      ? 55
-      : position.includes('midfield')
-        ? 48
-        : position.includes('defen') || position.includes('back')
-          ? 38
-          : position.includes('goal')
-            ? 28
-            : 42;
-  const peakAge = position.includes('goal') ? 29 : position.includes('defen') ? 27 : 25;
+  const { value: positionPrior, peakAge } = positionProfile(player.position);
   const ageFactor = Math.max(0.42, 1 - Math.abs(age - peakAge) * (age < peakAge ? 0.055 : 0.075));
   const current = Math.max(3, Math.min(120, Math.round(positionPrior * ageFactor)));
   const growth = age < peakAge ? 1.08 : Math.max(0.78, 1 - (age - peakAge) * 0.045);
