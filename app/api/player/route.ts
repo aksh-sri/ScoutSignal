@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createBaselineForecast, playerAge } from '../../../lib/forecast/baseline';
 import { getDestinationOutlook } from '../../../lib/forecast/destinations';
 import { searchFootballPlayer } from '../../../lib/providers/thesportsdb';
+import { formatPosition } from '../../../lib/display/player';
 
 export async function GET(request: NextRequest) {
   const query = request.nextUrl.searchParams.get('q')?.trim();
@@ -28,7 +29,7 @@ export async function GET(request: NextRequest) {
       club: identity.club,
       country: identity.country,
       age,
-      pos: identity.position.replace('Centre-', 'C ').slice(0, 12),
+      pos: formatPosition(identity.position),
       value: forecast.currentEstimate,
       change: forecast.annualChange,
       color: '#4dd4ac',
@@ -40,7 +41,7 @@ export async function GET(request: NextRequest) {
       transferOutlook,
       stats: [
         ['Age', String(age)],
-        ['Position', identity.position.slice(0, 12)],
+        ['Position', formatPosition(identity.position)],
         ['Profile', 'Verified'],
         ['Forecast', 'Baseline'],
       ],

@@ -47,6 +47,14 @@ export default function HomePage() {
   const local = (Object.keys(demoPlayers) as DemoName[]).filter((name) =>
     name.toLowerCase().includes(query.toLowerCase()),
   );
+  const chartMetrics = p.isLive
+    ? [
+        ['Current estimate', `€${p.value}M`],
+        ['Annual trend', `${p.change >= 0 ? '+' : ''}${p.change}%`],
+        ['Data coverage', 'Identity only'],
+        ['Case status', p.transferOutlook ? 'Reviewed' : 'Not reviewed'],
+      ]
+    : p.stats;
   useEffect(() => {
     if (query.trim().length < 3) {
       setSearched(false);
@@ -302,7 +310,7 @@ export default function HomePage() {
                   <span>{new Date().getFullYear() + 3}</span>
                 </div>
                 <div className="metricBand">
-                  {p.stats.map(([label, value]: string[]) => (
+                  {chartMetrics.map(([label, value]: string[]) => (
                     <div key={label}>
                       <span>{label}</span>
                       <strong>{value}</strong>
