@@ -1,7 +1,15 @@
 import {NextRequest,NextResponse} from 'next/server';
-function hash(text:string){return [...text].reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,7)}
+import {createBaselineForecast,playerAge} from '../../../lib/forecast/baseline';
+import {searchFootballPlayer} from '../../../lib/providers/thesportsdb';
+
 export async function GET(request:NextRequest){
- const q=request.nextUrl.searchParams.get('q')?.trim();if(!q||q.length<3)return NextResponse.json({player:null});
- try{const response=await fetch(`https://www.thesportsdb.com/api/v1/json/123/searchplayers.php?p=${encodeURIComponent(q)}`,{headers:{Accept:'application/json'}});const data=await response.json();const raw=data.player?.find((item:any)=>item.strSport==='Soccer');if(!raw)return NextResponse.json({player:null});
- const now=new Date();const born=raw.dateBorn?new Date(`${raw.dateBorn}T00:00:00Z`):null;const age=born?Math.max(16,now.getUTCFullYear()-born.getUTCFullYear()-(now.getUTCMonth()<born.getUTCMonth()||(now.getUTCMonth()===born.getUTCMonth()&&now.getUTCDate()<born.getUTCDate())?1:0)):25;const seed=hash(raw.strPlayer);const peak=Math.max(12,Math.min(185,Math.round((110-Math.abs(age-25)*8)*(.72+(seed%42)/100))));const past=[.28,.42,.58,.72,.86,1].map(x=>Math.max(4,Math.round(peak*x)));const growth=Math.max(.72,1.16-Math.max(0,age-24)*.055);const forecast=[1,2,3].map(year=>Math.max(4,Math.round(peak*Math.pow(growth,year))));const initials=raw.strPlayer.split(' ').map((x:string)=>x[0]).join('').slice(0,2).toUpperCase();
- return NextResponse.json({player:{isLive:true,name:raw.strPlayer,initials,photo:raw.strCutout||raw.strThumb||null,club:raw.strTeam||'Free agent',country:raw.strNationality||'Unknown',age,pos:(raw.strPosition||'Player').replace('Centre-','C ').slice(0,12),value:peak,change:Math.max(-18,Math.round((growth-1)*1000)/10),color:'#4dd4ac',stats:[['Age',String(age)],['Position',(raw.strPosition||'Player').slice(0,12)],['Career','Active'],['Data','Live']],history:past,forecast,teams:[[raw.strTeam||'Current club',72,'Current contract'],['Transfer candidate',46,'Squad fit model'],['Emerging contender',31,'Market signals']],form:[6.8,7.1,6.9,7.4,7.2,7.6]}})}catch{return NextResponse.json({player:null})}}
+ const query=request.nextUrl.searchParams.get('q')?.trim();
+ if(!query||query.length<3)return NextResponse.json({error:'Enter at least three characters.'},{status:400});
+ try{
+  const identity=await searchFootballPlayer(query);
+  if(!identity)return NextResponse.json({error:'No football player found.'},{status:404});
+  const forecast=createBaselineForecast(identity),age=playerAge(identity.birthDate),initials=identity.name.split(' ').map(word=>word[0]).join('').slice(0,2).toUpperCase();
+  const player={isLive:true,name:identity.name,initials,photo:identity.photo,club:identity.club,country:identity.country,age,pos:identity.position.replace('Centre-','C ').slice(0,12),value:forecast.currentEstimate,change:forecast.annualChange,color:'#4dd4ac',confidence:forecast.confidence,modelVersion:forecast.modelVersion,generatedAt:forecast.generatedAt,limitations:forecast.limitations,stats:[['Age',String(age)],['Position',identity.position.slice(0,12)],['Profile','Verified'],['Forecast','Baseline']],history:forecast.history,forecast:forecast.points.map(point=>point.estimate),forecastRange:forecast.points,teams:[],form:[]};
+  return NextResponse.json({player,identity,forecast,source:{provider:'TheSportsDB',retrievedAt:new Date().toISOString()}},{headers:{'Cache-Control':'public, max-age=300, stale-while-revalidate=3600'}});
+ }catch(error){const timeout=error instanceof Error&&error.name==='AbortError';return NextResponse.json({error:timeout?'Player data provider timed out.':'Player data is temporarily unavailable.'},{status:503})}
+}
