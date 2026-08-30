@@ -1,0 +1,5 @@
+dist
+.next
+node_modules
+public/og.jpg
+public/og.png

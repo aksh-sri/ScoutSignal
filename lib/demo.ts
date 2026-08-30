@@ -1,6 +1,75 @@
-export const demoPlayers={
- 'Jamal Musiala':{initials:'JM',club:'Bayern Munich',country:'Germany',age:23,pos:'Attacking midfield',value:140,change:16.7,color:'#e85d36',stats:[['Appearances','28'],['Goals','14'],['Assists','9'],['Rating','8.1']],history:[42,58,82,108,120,140],forecast:[158,171,176],teams:[['Manchester City',76,'Creative midfield fit'],['Real Madrid',61,'Succession planning'],['Bayern Munich',54,'Contract renewal']],form:[7.6,8,7.8,8.5,8.2,8.7]},
- 'Florian Wirtz':{initials:'FW',club:'Liverpool',country:'Germany',age:23,pos:'Attacking midfield',value:135,change:12.5,color:'#168f78',stats:[['Appearances','30'],['Goals','11'],['Assists','12'],['Rating','8.0']],history:[35,52,70,95,120,135],forecast:[149,160,164],teams:[['Liverpool',82,'Long-term centerpiece'],['Bayern Munich',58,'Domestic priority'],['Manchester City',44,'Creative depth']],form:[7.7,7.9,8.3,7.8,8.4,8.1]},
- 'Lamine Yamal':{initials:'LY',club:'FC Barcelona',country:'Spain',age:19,pos:'Right wing',value:180,change:28.6,color:'#7357c7',stats:[['Appearances','31'],['Goals','16'],['Assists','14'],['Rating','8.4']],history:[12,28,60,100,140,180],forecast:[218,244,258],teams:[['FC Barcelona',91,'Franchise player'],['Paris SG',39,'Statement signing'],['Manchester City',28,'Elite upside']],form:[8,8.4,8.1,8.8,8.6,8.9]}
+export const demoPlayers = {
+  'Jamal Musiala': {
+    initials: 'JM',
+    club: 'Bayern Munich',
+    country: 'Germany',
+    age: 23,
+    pos: 'Attacking midfield',
+    value: 140,
+    change: 16.7,
+    color: '#e85d36',
+    stats: [
+      ['Appearances', '28'],
+      ['Goals', '14'],
+      ['Assists', '9'],
+      ['Rating', '8.1'],
+    ],
+    history: [42, 58, 82, 108, 120, 140],
+    forecast: [158, 171, 176],
+    teams: [
+      ['Manchester City', 76, 'Creative midfield fit'],
+      ['Real Madrid', 61, 'Succession planning'],
+      ['Bayern Munich', 54, 'Contract renewal'],
+    ],
+    form: [7.6, 8, 7.8, 8.5, 8.2, 8.7],
+  },
+  'Florian Wirtz': {
+    initials: 'FW',
+    club: 'Liverpool',
+    country: 'Germany',
+    age: 23,
+    pos: 'Attacking midfield',
+    value: 135,
+    change: 12.5,
+    color: '#168f78',
+    stats: [
+      ['Appearances', '30'],
+      ['Goals', '11'],
+      ['Assists', '12'],
+      ['Rating', '8.0'],
+    ],
+    history: [35, 52, 70, 95, 120, 135],
+    forecast: [149, 160, 164],
+    teams: [
+      ['Liverpool', 82, 'Long-term centerpiece'],
+      ['Bayern Munich', 58, 'Domestic priority'],
+      ['Manchester City', 44, 'Creative depth'],
+    ],
+    form: [7.7, 7.9, 8.3, 7.8, 8.4, 8.1],
+  },
+  'Lamine Yamal': {
+    initials: 'LY',
+    club: 'FC Barcelona',
+    country: 'Spain',
+    age: 19,
+    pos: 'Right wing',
+    value: 180,
+    change: 28.6,
+    color: '#7357c7',
+    stats: [
+      ['Appearances', '31'],
+      ['Goals', '16'],
+      ['Assists', '14'],
+      ['Rating', '8.4'],
+    ],
+    history: [12, 28, 60, 100, 140, 180],
+    forecast: [218, 244, 258],
+    teams: [
+      ['FC Barcelona', 91, 'Franchise player'],
+      ['Paris SG', 39, 'Statement signing'],
+      ['Manchester City', 28, 'Elite upside'],
+    ],
+    form: [8, 8.4, 8.1, 8.8, 8.6, 8.9],
+  },
 };
-export type DemoName=keyof typeof demoPlayers;
+export type DemoName = keyof typeof demoPlayers;
