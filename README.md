@@ -14,7 +14,7 @@ ScoutSignal explores football player value and possible transfers.
 
 The current value estimate uses the player's age and position. It is a starting point, not a professional valuation.
 
-Transfer analysis looks at squad needs, tactical fit, performance, affordability, contracts, club strategy, recruitment links, leadership, and replacement activity.
+Transfer analysis looks at squad needs, tactical fit, performance, affordability, contract status, club strategy, recruitment links, leadership, and replacement activity.
 
 Completed transfers help us improve these factors. Every example includes official club or Premier League sources. Rumors are not treated as completed transfers.
 
@@ -23,6 +23,8 @@ ScoutSignal does not show a destination probability when important evidence is m
 ## Regression cases
 
 Cases are added one at a time. Gabriel Jesus is the first active destination case. Tests lock his verified current club, candidate order, evidence coverage, source requirement, and missing-data behavior before another player is added.
+
+The Jordan Henderson move adds one useful lesson: a contract exit can suddenly make an experienced leader available. It does not justify changing the model weights on its own.
 
 ## Data limits
 

@@ -1,11 +1,11 @@
-export const TRANSFER_MODEL_VERSION = 'transfer-evidence-0.3.0';
+export const TRANSFER_MODEL_VERSION = 'transfer-evidence-0.3.1';
 
 export const TRANSFER_DRIVERS = [
   { key: 'squadNeed', label: 'Squad and position need', weight: 20 },
   { key: 'tacticalFit', label: 'Manager and tactical fit', weight: 18 },
   { key: 'performance', label: 'Performance and trajectory', weight: 17 },
   { key: 'financialFit', label: 'Financial feasibility', weight: 14 },
-  { key: 'contractLeverage', label: 'Contract leverage', weight: 9 },
+  { key: 'contractLeverage', label: 'Contract status and availability', weight: 9 },
   { key: 'projectChange', label: 'Club strategy or manager change', weight: 8 },
   { key: 'relationships', label: 'Recruitment and player links', weight: 5 },
   { key: 'leadershipNeed', label: 'Experience and leadership need', weight: 5 },
@@ -104,6 +104,23 @@ export const COMPLETED_2026_CASES = [
     sources: [
       'https://www.chelseafc.com/en/news/article/emiliano-martinez-signs-for-chelsea',
       'https://www.premierleague.com/en/news/4681361/every-premier-league-clubs-biggest-deals-in-summer-transfer-window',
+    ],
+  },
+  {
+    player: 'Jordan Henderson',
+    from: 'Brentford',
+    to: 'Chelsea',
+    observedDrivers: [
+      'Contract status and availability',
+      'Experience and leadership need',
+      'Manager and project fit',
+    ],
+    rationale:
+      'A mutual contract termination made Henderson available before Chelsea added an experienced leader. Henderson cited the manager and the club project as reasons for joining.',
+    sources: [
+      'https://www.brentfordfc.com/en/news/Article/first-team-jordan-henderson-leaves-brentford',
+      'https://www.chelseafc.com/en/news/article/jordan-henderson-joins-chelsea-transfer',
+      'https://www.premierleague.com/en/news/4684491/the-briefing-chelsea-opt-for-experience-arbeloa-reunites-with-real-madrid-duo',
     ],
   },
 ] as const;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { getDestinationOutlook } from './destinations';
-import { scoreTransferCandidate } from './transfer';
+import { COMPLETED_2026_CASES, scoreTransferCandidate, TRANSFER_DRIVERS } from './transfer';
 
 describe('Gabriel Jesus destination regression', () => {
   it('keeps Arsenal as the verified current club and ranks Barcelona first', () => {
@@ -42,5 +42,30 @@ describe('transfer evidence guardrails', () => {
       coverage: 18,
       confidence: 'insufficient',
     });
+  });
+
+  it('keeps driver weights complete and balanced', () => {
+    expect(TRANSFER_DRIVERS.reduce((total, driver) => total + driver.weight, 0)).toBe(100);
+  });
+
+  it('records the Henderson availability lesson with official sources', () => {
+    const transferCase = COMPLETED_2026_CASES.find((item) => item.player === 'Jordan Henderson');
+
+    expect(transferCase).toMatchObject({
+      from: 'Brentford',
+      to: 'Chelsea',
+      observedDrivers: expect.arrayContaining([
+        'Contract status and availability',
+        'Experience and leadership need',
+      ]),
+    });
+    expect(transferCase?.sources).toHaveLength(3);
+    expect(
+      transferCase?.sources.every((source) =>
+        ['brentfordfc.com', 'chelseafc.com', 'premierleague.com'].some((domain) =>
+          source.includes(domain),
+        ),
+      ),
+    ).toBe(true);
   });
 });
