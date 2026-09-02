@@ -22,7 +22,7 @@ ScoutSignal does not show a destination probability when important evidence is m
 
 ## Regression cases
 
-Cases are added one at a time. Gabriel Jesus is the first active destination case. Tests lock his verified current club, candidate order, evidence coverage, source requirement, and missing-data behavior before another player is added.
+Cases are added one at a time. Gabriel Jesus is the first resolved destination case: Barcelona confirmed his transfer on 1 September 2026. Tests now close the old forecast and correct stale club data using the official announcement.
 
 The Jordan Henderson move adds one useful lesson: a contract exit can suddenly make an experienced leader available. It does not justify changing the model weights on its own.
 

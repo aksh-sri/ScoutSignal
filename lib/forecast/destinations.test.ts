@@ -1,33 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { getDestinationOutlook } from './destinations';
+import { getDestinationOutlook, getVerifiedClubUpdate } from './destinations';
 import { COMPLETED_2026_CASES, scoreTransferCandidate, TRANSFER_DRIVERS } from './transfer';
 
 describe('Gabriel Jesus destination regression', () => {
-  it('keeps Arsenal as the verified current club and ranks Barcelona first', () => {
-    const outlook = getDestinationOutlook('Gabriel Jesus', 'Arsenal');
-
-    expect(outlook?.currentClub).toBe('Arsenal');
-    expect(outlook?.candidates.map((candidate) => candidate.club)).toEqual([
-      'Barcelona',
-      'Arsenal',
-    ]);
-    expect(outlook?.candidates[0]).toMatchObject({
+  it('uses the official Barcelona announcement to correct his current club', () => {
+    expect(getVerifiedClubUpdate('Gabriel Jesus')).toMatchObject({
       club: 'Barcelona',
-      status: 'reported-interest',
-      evidenceScore: 73,
-      coverage: 91,
-      confidence: 'medium',
+      verifiedAt: '2026-09-01',
     });
   });
 
-  it('does not turn an evidence score into a transfer probability', () => {
-    const candidate = getDestinationOutlook('Gabriel Jesus', 'Arsenal')?.candidates[0];
-
-    expect(candidate).not.toHaveProperty('probability');
-    expect(candidate?.sources.length).toBeGreaterThanOrEqual(2);
-  });
-
-  it('returns no outlook when the identity provider reports a different current club', () => {
+  it('closes the old forecast after the transfer is completed', () => {
+    expect(getDestinationOutlook('Gabriel Jesus', 'Arsenal')).toBeNull();
     expect(getDestinationOutlook('Gabriel Jesus', 'Barcelona')).toBeNull();
   });
 

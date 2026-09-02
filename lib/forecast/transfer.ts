@@ -1,4 +1,4 @@
-export const TRANSFER_MODEL_VERSION = 'transfer-evidence-0.3.1';
+export const TRANSFER_MODEL_VERSION = 'transfer-evidence-0.3.2';
 
 export const TRANSFER_DRIVERS = [
   { key: 'squadNeed', label: 'Squad and position need', weight: 20 },
@@ -122,5 +122,14 @@ export const COMPLETED_2026_CASES = [
       'https://www.chelseafc.com/en/news/article/jordan-henderson-joins-chelsea-transfer',
       'https://www.premierleague.com/en/news/4684491/the-briefing-chelsea-opt-for-experience-arbeloa-reunites-with-real-madrid-duo',
     ],
+  },
+  {
+    player: 'Gabriel Jesus',
+    from: 'Arsenal',
+    to: 'Barcelona',
+    observedDrivers: ['Official completion signal', 'Current-club correction'],
+    rationale:
+      'Barcelona confirmed the transfer. ScoutSignal now closes the earlier destination forecast and corrects a stale current-club result instead of continuing to score the move.',
+    sources: ['https://www.fcbarcelona.com/en/news/4570072/gabriel-jesus-signs-for-fc-barcelona'],
   },
 ] as const;

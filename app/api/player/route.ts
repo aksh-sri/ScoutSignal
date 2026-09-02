@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createBaselineForecast, playerAge } from '../../../lib/forecast/baseline';
-import { getDestinationOutlook } from '../../../lib/forecast/destinations';
+import { getDestinationOutlook, getVerifiedClubUpdate } from '../../../lib/forecast/destinations';
 import { searchFootballPlayer } from '../../../lib/providers/thesportsdb';
 import { formatPosition } from '../../../lib/display/player';
 
@@ -9,9 +9,11 @@ export async function GET(request: NextRequest) {
   if (!query || query.length < 3)
     return NextResponse.json({ error: 'Enter at least three characters.' }, { status: 400 });
   try {
-    const identity = await searchFootballPlayer(query);
-    if (!identity)
+    const providerIdentity = await searchFootballPlayer(query);
+    if (!providerIdentity)
       return NextResponse.json({ error: 'No football player found.' }, { status: 404 });
+    const clubUpdate = getVerifiedClubUpdate(providerIdentity.name);
+    const identity = clubUpdate ? { ...providerIdentity, club: clubUpdate.club } : providerIdentity;
     const forecast = createBaselineForecast(identity);
     const transferOutlook = getDestinationOutlook(identity.name, identity.club);
     const age = playerAge(identity.birthDate);
@@ -56,7 +58,11 @@ export async function GET(request: NextRequest) {
         player,
         identity,
         forecast,
-        source: { provider: 'TheSportsDB', retrievedAt: new Date().toISOString() },
+        source: {
+          provider: clubUpdate ? 'TheSportsDB with official club correction' : 'TheSportsDB',
+          retrievedAt: new Date().toISOString(),
+          ...(clubUpdate ? { correctionSource: clubUpdate.source } : {}),
+        },
       },
       { headers: { 'Cache-Control': 'public, max-age=300, stale-while-revalidate=3600' } },
     );
