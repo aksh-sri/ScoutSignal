@@ -52,4 +52,18 @@ describe('transfer evidence guardrails', () => {
       ),
     ).toBe(true);
   });
+
+  it('records deferred arrival separately from transfer completion', () => {
+    const transferCase = COMPLETED_2026_CASES.find((item) => item.player === 'Lucca Brughmans');
+
+    expect(transferCase).toMatchObject({
+      from: 'Genk',
+      to: 'Liverpool',
+      observedDrivers: ['Development pathway', 'Deferred arrival'],
+    });
+    expect(transferCase?.sources).toEqual([
+      expect.stringContaining('liverpoolfc.com'),
+      expect.stringContaining('premierleague.com'),
+    ]);
+  });
 });

@@ -26,6 +26,8 @@ Cases are added one at a time. Gabriel Jesus is the first resolved destination c
 
 The Jordan Henderson move adds one useful lesson: a contract exit can suddenly make an experienced leader available. It does not justify changing the model weights on its own.
 
+Lucca Brughmans adds another: a transfer can be complete even when the player stays at his former club on loan. ScoutSignal must track ownership and current playing club separately.
+
 ## Data limits
 
 Player names, clubs, ages, positions, and photos come from TheSportsDB. We still need reliable feeds for match performance, contracts, injuries, salaries, club budgets, and completed transfer fees.

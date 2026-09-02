@@ -1,4 +1,4 @@
-export const TRANSFER_MODEL_VERSION = 'transfer-evidence-0.3.2';
+export const TRANSFER_MODEL_VERSION = 'transfer-evidence-0.3.3';
 
 export const TRANSFER_DRIVERS = [
   { key: 'squadNeed', label: 'Squad and position need', weight: 20 },
@@ -131,5 +131,17 @@ export const COMPLETED_2026_CASES = [
     rationale:
       'Barcelona confirmed the transfer. ScoutSignal now closes the earlier destination forecast and corrects a stale current-club result instead of continuing to score the move.',
     sources: ['https://www.fcbarcelona.com/en/news/4570072/gabriel-jesus-signs-for-fc-barcelona'],
+  },
+  {
+    player: 'Lucca Brughmans',
+    from: 'Genk',
+    to: 'Liverpool',
+    observedDrivers: ['Development pathway', 'Deferred arrival'],
+    rationale:
+      'Liverpool signed the 18-year-old goalkeeper and returned him to Genk for the full 2026/27 season. A completed transfer and a player’s immediate playing club can therefore differ.',
+    sources: [
+      'https://www.liverpoolfc.com/news/liverpool-agree-deal-sign-goalkeeper-lucca-brughmans',
+      'https://www.premierleague.com/en/news/4705808/the-wrap-what-happened-on-transfer-deadline-day',
+    ],
   },
 ] as const;
